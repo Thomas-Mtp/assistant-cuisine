@@ -1,0 +1,7 @@
+ultralytics>=8.4.0
+streamlit
+ollama>=0.5.1
+pydantic>=2
+pillow
+pandas
+git+https://github.com/ultralytics/CLIP.git
