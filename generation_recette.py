@@ -15,15 +15,15 @@ BASIQUES = ["sel", "poivre", "huile", "eau"]
 VIANDES_POISSONS = {
     "viande", "porc", "boeuf", "veau", "agneau", "mouton", "poulet", "poule",
     "dinde", "canard", "volaille", "lapin", "jambon", "saucisse", "saucisson",
-    "lardon", "lard", "bacon", "steak", "bavette", "roti", "escalope",
+    "lardon", "lard", "bacon", "steak", "bavette", "escalope",
     "entrecote", "gigot", "foie", "boudin", "chorizo", "merguez",
     "charcuterie", "poisson", "saumon", "thon", "cabillaud", "colin",
     "dorade", "truite", "morue", "hareng", "maquereau", "sardine", "anchois",
-    "crevette", "crabe", "homard", "langoustine", "moule", "huitre", "calmar",
+    "crevette", "crabe", "homard", "langoustine", "huitre", "calmar",
     "poulpe",
 }
 LAITAGES = {
-    "lait", "creme", "yaourt", "yogourt", "beurre", "fromage", "mozzarella",
+    "lait", "creme", "yaourt", "yogourt", "beurre", "beurrer", "beurrez", "fromage", "mozzarella",
     "parmesan", "emmental", "gruyere", "camembert", "brie", "chevre", "feta",
     "ricotta", "mascarpone", "roquefort", "comte", "cheddar", "raclette",
     "reblochon", "burrata", "kefir", "faisselle", "chantilly",
@@ -41,8 +41,13 @@ INTERDITS = {
     "sans lactose": LAITAGES,
     "sans gluten": GLUTEN,
 }
-# « lait de coco », « crème de soja »... : un laitage végétal reste autorisé.
-VEGETAL = {"coco", "soja", "avoine", "amande", "noisette", "cajou", "riz", "vegetal"}
+# « lait de coco », « beurre de cacahuète »... : un laitage végétal reste autorisé.
+# Les mots ambigus (« rôti » = rôti au four, « moule » = moule à gâteau) ne sont pas
+# dans les listes ci-dessus, pour ne pas signaler à tort une recette conforme.
+VEGETAL = {
+    "coco", "soja", "avoine", "amande", "noisette", "cajou", "riz", "vegetal",
+    "cacahuete", "arachide",
+}
 
 
 def _formes(mot):
@@ -56,7 +61,7 @@ def mots_interdits(texte, regime):
     texte = unicodedata.normalize("NFD", texte.lower().replace("œ", "oe"))
     texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
     mots = re.findall(r"[a-z]+", texte)
-    vegetal = any(mot in VEGETAL for mot in mots)
+    vegetal = any(_formes(mot) & VEGETAL for mot in mots)
     trouves = set()
     for mot in mots:
         for forme in _formes(mot) & interdits:

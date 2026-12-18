@@ -27,6 +27,23 @@ ALIMENTS = {
     "meat": "viande",
     "chicken": "poulet",
     "fish": "poisson",
+    "walnut": "noix",
+    "parsley": "persil",
+    "yogurt": "yaourt",
+    "pumpkin": "potiron",
+    "ham": "jambon",
+    "sausage": "saucisse",
+    "pork chop": "côte de porc",
+    "butter": "beurre",
+    "pasta": "pâtes",
+    "rice": "riz",
+    "pear": "poire",
+    "grapes": "raisin",
+    "cabbage": "chou",
+    "eggplant": "aubergine",
+    "avocado": "avocat",
+    "corn": "maïs",
+    "shrimp": "crevette",
 }
 
 modele = YOLOE("yoloe-26s-seg.pt")
